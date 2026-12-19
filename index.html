@@ -5,7 +5,7 @@
 <style>
 :root{--bg:#070b1c;--card:#101a38;--tx:#e8ecf8;--mu:#8f9bbd;--bd:#26335c;--ac:#3b6cf0;--red:#ff5a63;--org:#ff9f43;--yel:#ffd04a;--grn:#33d08f;--blu:#4cc3ff;--gry:#9aa4c0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px;max-width:1300px;margin:auto}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px clamp(14px,1.6vw,40px);max-width:none;width:100%}
 h1{font-size:20px;margin:0}h2{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .clock{font:700 26px ui-monospace,Menlo,monospace;text-align:right}.sub{color:var(--mu);font-size:12px}
@@ -30,7 +30,7 @@ button{cursor:pointer}button.on,button.pri{background:var(--ac);color:#fff;borde
 .chip{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 8px;font-size:12px;margin:2px 3px 2px 0}
 .tr{min-height:48px;font:600 14px ui-monospace,Menlo,monospace;overflow:hidden;resize:none;line-height:1.4}
 .bt{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.bt button{flex:1;padding:6px}
-.cp{max-width:380px;border:1px solid var(--bd);border-radius:10px;overflow:hidden}.cph{background:var(--bd);color:var(--tx);font-weight:700;text-align:center;padding:6px;letter-spacing:.05em}.cpr{display:grid;grid-template-columns:130px 1fr;border-top:1px solid var(--bd)}.cpr span{background:color-mix(in srgb,var(--bd) 45%,var(--card));color:var(--mu);padding:6px 8px;font-weight:600}.cpr input,.cpv{background:var(--card);color:var(--tx);border:0;border-left:1px solid var(--bd);border-radius:0;padding:6px 8px;min-height:32px}
+.cp{max-width:none;border:1px solid var(--bd);border-radius:10px;overflow:hidden}.cph{background:var(--bd);color:var(--tx);font-weight:700;text-align:center;padding:6px;letter-spacing:.05em}.cpr{display:grid;grid-template-columns:130px 1fr;border-top:1px solid var(--bd)}.cpr span{background:color-mix(in srgb,var(--bd) 45%,var(--card));color:var(--mu);padding:6px 8px;font-weight:600}.cpr input,.cpv{background:var(--card);color:var(--tx);border:0;border-left:1px solid var(--bd);border-radius:0;padding:6px 8px;min-height:32px}
 .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .ocard{text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}.ocard:hover{border-color:var(--org)}.ocard h3{margin:8px 0 4px;font-size:18px}
 .otag{display:inline-block;background:var(--bd);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
@@ -72,6 +72,25 @@ button:disabled{opacity:.4;cursor:not-allowed}
 @media print{body.pf>header,body.pf>div:not(#v-fic),body.pf .nopr{display:none!important}body.pf{background:#fff}}
 .rotf{display:block;width:100%;min-height:500px;border:0;background:transparent}
 .hide{display:none}
+.obs{margin-top:10px;font-size:15px;font-weight:600;line-height:1.35;color:var(--tx);overflow-wrap:anywhere}.obs span{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+/* ---- preencher a tela em 100% de zoom, sem distorcer (escala proporcional) ---- */
+html{background:var(--bg)}
+@media(min-width:1500px){body{zoom:1.1}}
+@media(min-width:1750px){body{zoom:1.2}}
+@media(min-width:2100px){body{zoom:1.4}}
+@media(min-width:2600px){body{zoom:1.75}}
+@media(min-width:3300px){body{zoom:2.2}}
+@media print{body{zoom:1!important}}
+
+body.pn .hero{position:sticky;top:0;z-index:30;transition:padding .35s ease,margin .35s ease,box-shadow .35s ease}
+.hero .tabs{transition:margin .35s ease}
+#v-painel .stats,#v-painel .alert{max-height:260px;overflow:hidden;transition:max-height .4s ease,opacity .3s ease,margin .4s ease,padding .4s ease,border-width .4s ease}
+body.cmp .hero{min-height:0;padding-top:10px;margin-bottom:12px;background-size:100% 100%;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body.cmp .hero .tabs{margin-top:10px}
+body.cmp .hero .tabs button{padding:7px 14px}
+body.cmp #v-painel .stats,body.cmp #v-painel .alert{max-height:0;opacity:0;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;border-width:0;pointer-events:none}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cmpb{background:transparent;color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:600;width:auto;flex:none}.cmpb:hover{color:var(--tx);border-color:var(--mu)}
 #gate{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;background:var(--bg);padding:20px}
 body.locked #gate{display:flex}body.locked>header,body.locked>div:not(#gate){display:none}
 .gbox{width:min(420px,100%);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;text-align:center}
@@ -123,8 +142,8 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S)S=demo();fix()
 let DB=null,tmr=null,isOwner=false,pend=false,RO=false,vready=0;const last={},ready={},sent={},vlast={};
 const saveL=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const save=()=>{saveL();sched()};
-const G={head:()=>({data:S.data,alfa:S.alfa,bravo:S.bravo,avisos:S.avisos,alertas:S.alertas,planos:S.planos,progvoos:S.progvoos,copia:S.copia,copiaR:S.copiaR,copia2:S.copia2,copiaR2:S.copiaR2}),tpl:()=>S.templates,fic:()=>({fichas:S.fichas,pilotos:S.pilotos,ecs:S.ecs,pax:S.pax,seed2:S.seed2}),aer:()=>S.aeronaves,ops:()=>S.ops};
-const GA={head:o=>Object.assign(S,o),tpl:o=>{S.templates=o},fic:o=>{Object.assign(S,o);const had=S.seed2;fix();if(!had)setTimeout(save,0)},aer:o=>{S.aeronaves=o;S.seed1=1},ops:o=>{S.ops=o}};
+const G={head:()=>({data:S.data,alfa:S.alfa,bravo:S.bravo,avisos:S.avisos,alertas:S.alertas,planos:S.planos,progvoos:S.progvoos,copia:S.copia,copiaR:S.copiaR,copia2:S.copia2,copiaR2:S.copiaR2}),tpl:()=>S.templates,troca:()=>S.troca,fic:()=>({fichas:S.fichas,pilotos:S.pilotos,ecs:S.ecs,pax:S.pax,seed2:S.seed2}),aer:()=>S.aeronaves,ops:()=>S.ops};
+const GA={head:o=>Object.assign(S,o),tpl:o=>{S.templates=o},troca:o=>{S.troca=o;fix()},fic:o=>{Object.assign(S,o);const had=S.seed2;fix();if(!had)setTimeout(save,0)},aer:o=>{S.aeronaves=o;S.seed1=1},ops:o=>{S.ops=o}};
 function setSt(t,c){const e=document.getElementById('sync');if(e)e.innerHTML=`<span style='color:${c}'>●</span> ${t}`}
 function dbErr(e){console.error(e);setSt(e&&(e.code=='invalid_argument'||e.code=='permission-denied'||e.code=='PERMISSION_DENIED')?'Sem permissão para editar':'Erro de sincronização','var(--org)')}
 function sched(){if(!DB||RO)return;clearTimeout(tmr);tmr=setTimeout(()=>{tmr=null;Object.keys(G).forEach(push);pushV()},500)}
@@ -177,11 +196,19 @@ Object.keys(G).forEach(g=>DB.doc('cco/'+g).onSnapshot(s=>onG(g,s),dbErr));DB.col
 setSt(RO?'Somente leitura':'Sincronizado','var(--grn)')}catch(e){dbErr(e)}}
 function syncEt(v){const t=(v.trecho||'').toUpperCase().match(/[A-Z]{4}/g)||[];const n=Math.max(t.length-1,1);v.etapas=v.etapas||[];while(v.etapas.length<n)v.etapas.push(newE());v.etapas.length=n;v.etapas.forEach((e,k)=>{e.de=t[k]||'';e.para=t[k+1]||'';e.checks=e.checks||{}})}
 function newFic(){return{data:'',aer:'',orig:'',io:'',dest:'',id:'',dep:'',arr:'',c1:'',c2:'',pax:Array.from({length:7},()=>({n:'',cpf:'',ec:''}))}}
-function fix(){if(!S.ops)S.ops={};if(!Array.isArray(S.pilotos))S.pilotos=[];if(!Array.isArray(S.ecs))S.ecs=['CCO 41 9888-0304','SESA 41 3213-2400'];if(!Array.isArray(S.pax))S.pax=[];if(!Array.isArray(S.fichas)){S.fichas=[];[S.fic,S.fic2].forEach(F=>{if(F&&Array.isArray(F.pax))S.fichas.push(F)});delete S.fic;delete S.fic2}if(!S.fichas.length)S.fichas.push(newFic());S.fichas.forEach(F=>{if(!Array.isArray(F.pax))F.pax=[];while(F.pax.length<7)F.pax.push({n:'',cpf:'',ec:''})});if(!S.seed2){S.seed2=1;SEED2P.forEach(p=>{if(!S.pilotos.some(x=>x.trim().toUpperCase()==p))S.pilotos.push(p)});SEED2X.forEach(([g,n,c])=>{if(!S.pax.some(x=>x.n.trim().toUpperCase()==n))S.pax.push({n,cpf:'CPF: '+c,ec:'',g})})}if(!S.seed1){S.seed1=1;SEED.forEach(a=>{const e=S.aeronaves.find(x=>x.m==a.m);if(e){if(!e.grp)e.grp=a.grp}else S.aeronaves.push({...a})})}if(!S.copia||typeof S.copia!='object')S.copia={};if(!S.copiaR||typeof S.copiaR!='object')S.copiaR={};if(!S.copia2||typeof S.copia2!='object')S.copia2={};if(!S.copiaR2||typeof S.copiaR2!='object')S.copiaR2={};
+function fix(){if(!S.ops)S.ops={};if(!S.troca||typeof S.troca!='object')S.troca={turno:'',de:'',para:'',itens:[],obs:''};if(!Array.isArray(S.troca.itens))S.troca.itens=[];if(!Array.isArray(S.pilotos))S.pilotos=[];if(!Array.isArray(S.ecs))S.ecs=['CCO 41 9888-0304','SESA 41 3213-2400'];if(!Array.isArray(S.pax))S.pax=[];if(!Array.isArray(S.fichas)){S.fichas=[];[S.fic,S.fic2].forEach(F=>{if(F&&Array.isArray(F.pax))S.fichas.push(F)});delete S.fic;delete S.fic2}if(!S.fichas.length)S.fichas.push(newFic());S.fichas.forEach(F=>{if(!Array.isArray(F.pax))F.pax=[];while(F.pax.length<7)F.pax.push({n:'',cpf:'',ec:''})});if(!S.seed2){S.seed2=1;SEED2P.forEach(p=>{if(!S.pilotos.some(x=>x.trim().toUpperCase()==p))S.pilotos.push(p)});SEED2X.forEach(([g,n,c])=>{if(!S.pax.some(x=>x.n.trim().toUpperCase()==n))S.pax.push({n,cpf:'CPF: '+c,ec:'',g})})}if(!S.seed1){S.seed1=1;SEED.forEach(a=>{const e=S.aeronaves.find(x=>x.m==a.m);if(e){if(!e.grp)e.grp=a.grp}else S.aeronaves.push({...a})})}if(!S.copia||typeof S.copia!='object')S.copia={};if(!S.copiaR||typeof S.copiaR!='object')S.copiaR={};if(!S.copia2||typeof S.copia2!='object')S.copia2={};if(!S.copiaR2||typeof S.copiaR2!='object')S.copiaR2={};
 S.voos.forEach(v=>{if(!v.etapas){const e={dep:v.dep||'',arr:v.arr||'',atd:v.atd,ata:v.ata,tpl:v.tpl||'',checks:v.checks||{}};if(v.done&&!e.ata){e.ata=e.atd||new Date().toISOString();e.atd=e.atd||e.ata}v.etapas=[e]}syncEt(v)})}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let cur='painel';
-function tab(t){cur=t;['painel','controle','aer','chk','fic','rot','ops'].forEach(x=>{document.getElementById('v-'+x).classList.toggle('hide',x!=t);document.getElementById('t-'+x).classList.toggle('on',x==t)});render()}
+function tab(t){cur=t;['painel','controle','aer','chk','fic','rot','ops'].forEach(x=>{document.getElementById('v-'+x).classList.toggle('hide',x!=t);document.getElementById('t-'+x).classList.toggle('on',x==t)});applyCmp();render()}
+let cmpOn=false;
+function applyCmp(){const pn=cur=='painel';document.body.classList.toggle('pn',pn);document.body.classList.toggle('cmp',pn&&cmpOn)}
+let cmpT=0;
+function setCmp(v){if(cmpOn!==v){cmpOn=v;applyCmp()}}
+addEventListener('wheel',e=>{if(cur!='painel'||Math.abs(e.deltaY)<4)return;const n=Date.now();if(n-cmpT<350)return;if(e.deltaY>0&&!cmpOn){cmpT=n;setCmp(true)}else if(e.deltaY<0&&cmpOn){cmpT=n;setCmp(false)}},{passive:true});
+let _sy=0;addEventListener('scroll',()=>{if(cur!='painel')return;const y=scrollY,n=Date.now(),d=y-_sy;_sy=y;if(n-cmpT<650)return;if(y<=2){if(cmpOn){cmpT=n;setCmp(false)}}else if(d>6&&y>40&&!cmpOn){cmpT=n;setCmp(true)}else if(d<-6&&cmpOn){cmpT=n;setCmp(false)}},{passive:true});
+let _ty=0;addEventListener('touchstart',e=>{_ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(cur!='painel')return;const d=_ty-e.touches[0].clientY;if(d>40)setCmp(true);else if(d<-40)setCmp(false)},{passive:true});
 const P=(p,v)=>{const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k.at(-1)]=v;save()};
 document.addEventListener('input',e=>{const p=e.target.dataset.p;if(p)P(p,e.target.value)});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.ck){let o=S;t.dataset.ck.split('.').forEach(k=>o=o[k]);o.checks=o.checks||{};o.checks[t.dataset.it]=t.checked;save();render();return}const p=t.dataset.p;if(!p)return;if(t.type=='checkbox')P(p,t.checked);else P(p,t.value);if(t.dataset.r)render()});
@@ -219,6 +246,75 @@ function rotasTab(){const el=document.getElementById('v-rot');if(el.firstChild)r
 const f=document.createElement('iframe');f.className='rotf';f.title='Rotas padronizadas';f.style.visibility='hidden';
 f.addEventListener('load',()=>{try{const d=f.contentDocument,h=d.querySelector('header');if(h)h.remove();const st=d.createElement('style');st.id='pnlcss';st.textContent=ROT_CSS;d.head.appendChild(st);rotasTheme();const fit=()=>{f.style.height=Math.max(500,d.documentElement.scrollHeight)+'px'};fit();new ResizeObserver(fit).observe(d.documentElement)}catch(e){f.style.height='85vh'}f.style.visibility=''});
 el.appendChild(f);f.srcdoc=html}
+/* ---------- TROCA DE TURNO ---------- */
+const dh=s=>{if(!s)return'—';const d=typeof s=='string'&&NV.test(s)?new Date(s+':00-03:00'):new Date(s);if(isNaN(d))return'—';return d.toLocaleDateString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit'})+' '+hm(d)};
+function trocaDados(){const now=Date.now(),out=[];S.aeronaves.forEach(a=>{const vs=S.voos.filter(v=>v.aer==a.m);let em=null,prox=[],real=[],last=null;
+vs.forEach(v=>v.etapas.forEach((e,k)=>{const o={v,e,k};if(e.atd&&!e.ata)em=o;else if(!e.atd)prox.push(o);else if(e.ata){if(now-T(e.ata)<=864e5)real.push(o);if(!last||T(e.ata)>T(last.ata))last=e}}));
+prox.sort((x,y)=>(T(x.e.dep)||9e15)-(T(y.e.dep)||9e15));real.sort((x,y)=>T(x.e.ata)-T(y.e.ata));
+if(vs.length)out.push({a,st:a.man?'MANUTENÇÃO':em?'EM VOO':'NO SOLO',em,prox,real,loc:last?last.para:a.base,lastAta:last&&last.ata})});return out}
+function trocaLinhas(o){const L=[],tr=v=>v.trip||'—',cl=e=>{const x=est(e);return x?' · Checklist '+x:''};
+if(o.a.man)L.push('Em manutenção · base '+(o.a.base||'—'));
+else if(o.em){const{v,e,k}=o.em,ed=etaD(e);L.push(`Em voo: ${e.de||'—'} → ${e.para||'—'} (etapa ${k+1}/${v.etapas.length}) · decolou ${dh(e.atd)} · ETA ${ed?dh(ed):(e.arr?dh(e.arr):'—')} · Tripulação: ${tr(v)}${cl(e)}`)}
+else L.push('No solo em '+(o.loc||'—')+(o.lastAta?' · pousou '+dh(o.lastAta):''));
+o.real.forEach(({v,e,k})=>L.push(`Realizado: ${e.de||'—'} → ${e.para||'—'} · decolou ${dh(e.atd)} · pousou ${dh(e.ata)} · Tripulação: ${tr(v)}`));
+o.prox.forEach(({v,e,k})=>L.push(`Próxima: ${e.dep?dh(e.dep):'sem horário'} · ${e.de||'—'} → ${e.para||'—'} (etapa ${k+1}/${v.etapas.length}) · Tripulação: ${tr(v)}${cl(e)}${v.obs?' · Obs: '+v.obs:''}`));return L}
+function trocaRefTxt(it){if(!it.vid)return'Geral';const v=S.voos.find(x=>x.id==it.vid),e=v&&v.etapas[it.k];return e?`${v.aer||'—'} · Etapa ${it.k+1}: ${e.de||'—'} → ${e.para||'—'}`:'Voo removido'}
+function trocaBox(){const T=S.troca,D=trocaDados();
+const opts=it=>{let o='<option value="">Geral (sem voo)</option>';S.voos.forEach((v,i)=>v.etapas.forEach((e,k)=>{o+=`<option value="${i}|${k}" ${it.vid&&v.id==it.vid&&it.k==k?'selected':''}>${esc(v.aer||'—')} · Etapa ${k+1}: ${esc(e.de||'—')} → ${esc(e.para||'—')}</option>`}));return o};
+return `<div class="box"><h2>Troca de turno</h2>
+<div class="fg"><label class="fl">Turno<select data-p="troca.turno"><option value="" ${T.turno?'':'selected'}>—</option>${['Alfa','Bravo'].map(x=>`<option ${T.turno==x?'selected':''}>${x}</option>`).join('')}</select></label><label class="fl">Passa o plantão<input data-p="troca.de" value="${esc(T.de)}" placeholder="Nome"></label><label class="fl">Assume o plantão<input data-p="troca.para" value="${esc(T.para)}" placeholder="Nome"></label></div>
+<div class="mu" style="margin:4px 0 8px"><b>Lido automaticamente dos voos</b> (vai no PDF): plantão (${esc(S.data||'—')} · ALFA ${esc(S.alfa||'—')} · BRAVO ${esc(S.bravo||'—')}), avisos, alertas, planos e programação de voos, e a situação das aeronaves que têm voo programado (card) na aba Controle.</div>
+${D.length?D.map(o=>`<div class="mu">• <b>${esc(o.a.m)}</b> · ${o.st}${o.st=='NO SOLO'?' em '+esc(o.loc||'—'):''} · ${o.prox.length} próxima(s) etapa(s) · ${o.real.length} realizada(s) nas últimas 24h</div>`).join(''):'<div class="mu">Nenhuma aeronave com voo ou manutenção no momento.</div>'}
+<div class="sec">Informações adicionais (relacionadas aos voos)</div>
+${T.itens.map((it,i)=>`<div class="row" style="margin-bottom:6px;align-items:flex-start"><select style="flex:0 1 280px" onchange="trocaRef(${i},this.value)">${opts(it)}</select><textarea class="tr" rows="2" placeholder="Informação, pendência ou recado" oninput="S.troca.itens[${i}].txt=this.value;save()">${esc(it.txt||'')}</textarea><button class="del" style="flex:0" onclick="S.troca.itens.splice(${i},1);save();render()">✕</button></div>`).join('')||'<div class="mu" style="margin-bottom:6px">Nenhuma informação adicional.</div>'}
+<button onclick="trocaAdd()">+ Informação</button>
+<label class="fl" style="margin-top:10px">Observações gerais<textarea class="tr" rows="3" data-p="troca.obs" placeholder="Observações gerais do turno">${esc(T.obs||'')}</textarea></label>
+<div class="row" style="margin-top:12px;justify-content:flex-end"><button style="flex:0 0 auto" class="${ficArm=='tlim'?'del':''}" onclick="trocaLimpar()">${ficArm=='tlim'?'Confirmar limpeza':'Limpar troca'}</button><button class="pri" style="flex:0 0 auto" onclick="trocaPdf()">Gerar PDF da troca de turno</button></div></div>`}
+function trocaAdd(){S.troca.itens.push({vid:'',k:null,txt:''});save();render()}
+function trocaRef(i,val){const it=S.troca.itens[i];if(!val){it.vid='';it.k=null}else{const[a,b]=val.split('|').map(Number),v=S.voos[a];ensureId(v);it.vid=v.id;it.k=b}save();render()}
+function trocaLimpar(){ficArmar('tlim',()=>{S.troca={turno:'',de:'',para:'',itens:[],obs:''};save();render()})}
+/* ---------- Gerador de PDF genérico (sem bibliotecas) ---------- */
+function pdfKit(W,H){const cv=document.createElement('canvas').getContext('2d'),pages=[];let ops;
+const tw=(t,z,f)=>{try{cv.font=(f=='bi'?'italic ':'')+(f!='r'?'bold ':'')+'100px Arial';return cv.measureText(t).width*z/100}catch(e){return String(t).length*z*.56}};
+const en=t=>String(t).replace(/\u2013/g,'\x96').replace(/\u2014/g,'\x97').replace(/\u2022/g,'\x95').replace(/\u2192/g,'>').replace(/[^\x20-\x7e\xa0-\xff\x96\x97\x95]/g,'?').replace(/[\\()]/g,'\\$&');
+const Y=y=>(H-y).toFixed(2),FN={r:'F1',b:'F2',bi:'F3'};
+const K={W,H,tw,page(){ops=[];pages.push(ops)},
+T(t,x,y,z,f='r',al='l',c='0 0 0 rg',mw){t=String(t==null?'':t);if(!t)return;let w=tw(t,z,f);if(mw&&w>mw){z=Math.max(5,z*mw/w);w=tw(t,z,f)}const px=al=='c'?x-w/2:al=='r'?x-w:x;ops.push(`BT /${FN[f]} ${z.toFixed(2)} Tf ${c} ${px.toFixed(2)} ${Y(y)} Td (${en(t)}) Tj ET`)},
+L(x1,y1,x2,y2,w=1){ops.push(`${w} w 0 G ${x1.toFixed(2)} ${Y(y1)} m ${x2.toFixed(2)} ${Y(y2)} l S`)},
+F(x,y,w,h,c){ops.push(`${c} ${x.toFixed(2)} ${Y(y+h)} ${w.toFixed(2)} ${h.toFixed(2)} re f`)},
+img(x,y,w,h){ops.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${Y(y+h)} cm /Im1 Do Q`)},
+wrap(t,w,z,f='r'){const out=[];String(t==null?'':t).split('\n').forEach(p=>{let cur='';p.split(' ').forEach(wd=>{const n=cur?cur+' '+wd:wd;if(cur&&tw(n,z,f)>w){out.push(cur);cur=wd}else cur=n});out.push(cur)});return out},
+finish(name){const logo=atob(LOGO),np=pages.length,objs=['','<< /Type /Catalog /Pages 2 0 R >>',`<< /Type /Pages /Kids [${pages.map((_,i)=>(7+2*i)+' 0 R').join(' ')}] /Count ${np} >>`,
+...['Helvetica','Helvetica-Bold','Helvetica-BoldOblique'].map(n=>`<< /Type /Font /Subtype /Type1 /BaseFont /${n} /Encoding /WinAnsiEncoding >>`),
+`<< /Type /XObject /Subtype /Image /Width 732 /Height 236 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logo.length} >>\nstream\n${logo}\nendstream`];
+pages.forEach((o,i)=>{const c=o.join('\n');objs[7+2*i]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> /XObject << /Im1 6 0 R >> >> /Contents ${8+2*i} 0 R >>`;objs[8+2*i]=`<< /Length ${c.length} >>\nstream\n${c}\nendstream`});
+let out='%PDF-1.4\n';const off=[];for(let i=1;i<objs.length;i++){off[i]=out.length;out+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
+const xr=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(out,c=>c.charCodeAt(0))],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};
+K.page();return K}
+function trocaPdf(){const K=pdfKit(595,842),M=36,W=595-2*M,BOT=800,BL='0.1 0.15 0.72 rg',MU='0.35 0.4 0.5 rg',WH='1 1 1 rg',TX=S.troca;let y=M;
+const need=h=>{if(y+h>BOT){K.page();y=M}};
+const bar=t=>{need(40);K.F(M,y,W,17,BL);K.T(t.toUpperCase(),M+6,y+12,9.5,'b','l',WH);y+=23};
+const para=(t,x,w,z=9,f='r',c='0 0 0 rg',gap=3)=>{K.wrap(t,w,z,f).forEach(l=>{need(z+gap);K.T(l,x,y+z,z,f,'l',c);y+=z+gap})};
+const now=new Date();const gen=now.toLocaleDateString('pt-BR',{timeZone:TZ})+' '+hm(now)+' GMT-3';
+K.img(M,y,120,120*236/732);K.T('TROCA DE TURNO',595-M,y+24,19,'b','r');K.T('Coordenação de Voos – CCO',595-M,y+38,9,'r','r','0 0 0 rg');K.T('Gerado em '+gen,595-M,y+50,8,'r','r',MU);y+=66;
+bar('Passagem de plantão');
+const kv=(a,b,c,d)=>{need(16);K.T(a+':',M+4,y+9,9,'b');K.T(b||'—',M+4+K.tw(a+': ',9,'b')+2,y+9,9,'r','l','0 0 0 rg',W/2-60);K.T(c+':',M+W/2+4,y+9,9,'b');K.T(d||'—',M+W/2+4+K.tw(c+': ',9,'b')+2,y+9,9,'r','l','0 0 0 rg',W/2-60);y+=16};
+kv('Data do plantão',S.data,'Turno',TX.turno);kv('Passa o plantão',TX.de,'Assume o plantão',TX.para);kv('ALFA',S.alfa,'BRAVO',S.bravo);y+=6;
+bar('Situação das aeronaves');
+const D=trocaDados(),cor={'EM VOO':'0.06 0.45 0.78 rg','NO SOLO':'0.07 0.58 0.37 rg','MANUTENÇÃO':'0.45 0.48 0.56 rg'};
+if(!D.length){para('Nenhuma aeronave com voo ou manutenção no momento.',M+4,W-8,9,'r',MU)}
+D.forEach(o=>{const lines=[];trocaLinhas(o).forEach(t=>K.wrap(t,W-24,8.5).forEach((l,i)=>lines.push((i?'   ':'- ')+l)));const h=20+lines.length*11.5+6;need(Math.min(h,120));
+K.F(M,y,3,h-4,cor[o.st]);K.T(o.a.m,M+10,y+12,12,'b');K.T([o.a.tipo,o.a.grp].filter(Boolean).join(' · '),M+14+K.tw(o.a.m,12,'b'),y+12,8.5,'r','l',MU,200);K.T(o.st,M+W-4,y+12,9,'b','r',cor[o.st]);y+=18;
+lines.forEach(l=>{need(12);K.T(l,M+10,y+8,8.5);y+=11.5});y+=8});
+[['Avisos',S.avisos],['Alertas',S.alertas],['Planos',S.planos],['Programação de voos',S.progvoos]].forEach(([t,x])=>{if(!(x||'').trim())return;y+=4;bar(t);para(x,M+4,W-8)});
+y+=4;bar('Informações adicionais da troca');
+const its=TX.itens.filter(i=>(i.txt||'').trim());
+if(!its.length)para('Sem informações adicionais.',M+4,W-8,9,'r',MU);
+its.forEach((it,i)=>{need(30);K.T((i+1)+'. '+trocaRefTxt(it),M+4,y+9,9,'b',  'l',BL,W-8);y+=14;para(it.txt,M+16,W-20,9,'r','0 0 0 rg',3);y+=4});
+if((TX.obs||'').trim()){y+=4;bar('Observações gerais');para(TX.obs,M+4,W-8)}
+const dt=(S.data||dkey(new Date())).replace(/[^0-9A-Za-z-]+/g,'-').replace(/^-|-$/g,'');
+K.finish('troca-de-turno-'+(dt||dkey(new Date()))+(TX.turno?'-'+TX.turno.toLowerCase():'')+'.pdf')}
 function render(){({painel:painel,ops:ops,chk:chkTab,fic:ficha,rot:rotasTab}[cur]||controle)()}
 /* ---------- COPIA ---------- */
 const CF=[['aer','AERONAVE'],['dep','DEP'],['eta','ETA'],['pob','POB'],['aut','AUTONOMIA'],['altn','ALTN']];
@@ -227,8 +323,7 @@ const copiaForm=()=>`<div class="box"><div class="row" style="align-items:flex-s
 const copiaView=()=>['copia','copiaR'].some(c=>CF.some(([k])=>S[c][k]))?`<div class="box" style="grid-column:1/-1"><div class="row" style="align-items:flex-start">${cpT('copia','CÓPIA')}${cpT('copiaR','CÓPIA REGRESSO')}</div></div>`:'';
 /* ---------- CONTROLE ---------- */
 const etapaForm=(v,e,i,k)=>{const b=`voos.${i}.etapas.${k}`;return `<div class="et"><div class="row" style="margin-bottom:6px"><b>ETAPA ${k+1}: ${esc(e.de||'—')} → ${esc(e.para||'—')}</b> ${stt(est(e))}</div>
-<div class="row" style="margin-bottom:6px">${inp(b+'.dep',e.dep,'','datetime-local')}${inp(b+'.arr',e.arr,'','datetime-local')}</div>
-<label class="mu" style="display:block;margin-bottom:6px">ETA${inp(b+'.eta',(e.eta||'').slice(-5),'','time')}</label>
+<div class="row" style="margin-bottom:6px;align-items:flex-end"><label class="mu" style="flex:2;min-width:200px">Saída prevista (GMT-3)${inp(b+'.dep',e.dep,'','datetime-local')}</label><label class="mu">Decolagem (horário)<input type="time" value="${e.atd?hm(e.atd):''}" onchange="setAtd(${i},${k},this.value)"></label><label class="mu">ETA${inp(b+'.eta',(e.eta||'').slice(-5),'','time')}</label></div>
 <select data-p="${b}.tpl" data-r=1 style="width:100%;margin-bottom:6px"><option value="">— Sem checklist —</option>${S.templates.map(t=>`<option ${t.n==e.tpl?'selected':''}>${esc(t.n)}</option>`).join('')}</select>
 <div class="chk">${items(e).map(it=>`<label><input type="checkbox" data-ck="${b}" data-it="${esc(it)}" ${e.checks[it]?'checked':''}> ${esc(it)}</label>`).join('')}</div>
 <div class="mu" style="margin:6px 0">${e.atd?'Decolou '+hmu(e.atd)+' GMT-3':'Não decolou'}${e.ata?' · Pousou '+hmu(e.ata)+' GMT-3':''}</div>
@@ -327,10 +422,13 @@ S.voos.forEach((v,i)=>{h+=`<div class="box vc" style="margin:0"><div class="row"
 ${(()=>{const s=Math.min(v.sel||0,v.etapas.length-1);return `<div class="bt" style="margin:0 0 8px">${v.etapas.map((e,k)=>`<button class="${k==s?'on':''}" onclick="S.voos[${i}].sel=${k};render()">${k+1}. ${esc(e.de||'—')}→${esc(e.para||'—')}${e.ata?' ✓':e.atd?' ✈':''}</button>`).join('')}</div>${etapaForm(v,v.etapas[s],i,s)}`})()}
 <div style="margin:6px 0">${inp(`voos.${i}.obs`,v.obs,'Observações')}</div>
 <button class="del" onclick="S.voos.splice(${i},1);save();render()">Remover voo</button></div>`});
-h+=`</div><button class="pri" style="margin-top:10px" onclick="S.voos.push({aer:'',trip:'',trecho:'',obs:'',etapas:[newE()]});save();render()">+ Voo</button></div>
-<div class="row"><button onclick="exp()">Exportar dados</button><button onclick="document.getElementById('imp').click()">Importar dados</button><button onclick="fbSetup(1)">Configuração do Firebase</button><button class="del" onclick="if(confirm('Limpar todos os dados? Isso vale para todos os usuários conectados.')){S=demo();fix();save();render()}">Restaurar padrão</button></div>
-<input type="file" id="imp" accept=".json" class="hide" onchange="imp(this)">`;
-document.getElementById('v-controle').innerHTML=h;document.getElementById('v-aer').innerHTML=ah;document.querySelectorAll('textarea.tr').forEach(grow)}
+h+=`</div><button class="pri" style="margin-top:10px" onclick="S.voos.push({aer:'',trip:'',trecho:'',obs:'',etapas:[newE()]});save();render()">+ Voo</button></div>`;
+
+h+=trocaBox();h+=`<div class="row"><button onclick="exp()">Exportar dados</button><button onclick="document.getElementById('imp').click()">Importar dados</button><button onclick="fbSetup(1)">Configuração do Firebase</button><button class="del" onclick="if(confirm('Limpar todos os dados? Isso vale para todos os usuários conectados.')){S=demo();fix();save();render()}">Restaurar padrão</button></div>
+<input type="file" id="imp" accept=".json" class="hide" onchange="imp(this)">`;document.getElementById('v-controle').innerHTML=h;document.getElementById('v-aer').innerHTML=ah;document.querySelectorAll('textarea.tr').forEach(grow)}
+const obsH=v=>`<div class="obs"><span>Observações</span>${esc(v.obs)}</div>`;
+function setAtd(i,k,v){const e=S.voos[i].etapas[k];if(!/^\d{2}:\d{2}$/.test(v||'')){delete e.atd;delete e.ata;save();render();return}
+let day=e.atd?dkey(new Date(e.atd)):(NV.test(e.dep||'')?e.dep.slice(0,10):dkey(new Date()));e.atd=new Date(day+'T'+v+':00-03:00').toISOString();if(e.ata&&T(e.ata)<T(e.atd))delete e.ata;save();render()}
 function decolou(i,k){const e=S.voos[i].etapas[k];e.atd=new Date().toISOString();delete e.ata;save();render()}
 function pousou(i,k){const e=S.voos[i].etapas[k],n=new Date().toISOString();if(!e.atd)e.atd=n;e.ata=n;save();render()}
 function desfaz(i,k){const e=S.voos[i].etapas[k];delete e.atd;delete e.ata;save();render()}
@@ -367,10 +465,10 @@ info.filter(o=>o.em||o.nx).forEach(({a,em,nx,dm,c,tag,ar,more})=>{
 let b='';
 if(a.man)b=`<div class="mu">⛔ Manutenção · base ${esc(a.base)}</div>`;
 else if(em){const{v,e,k}=em,ed=etaD(e),du=(ed?ed.getTime():T(e.arr))-T(e.atd),p=du>0?Math.min(100,Math.max(0,(now-T(e.atd))/du*100)):50,vi=S.voos.indexOf(v);
-b=`<div class="big" style="color:var(--blu)">✈ EM VOO ${esc(e.de)} → ${esc(e.para)} ${stt(est(e))}</div><div class="mu">Etapa ${k+1}/${v.etapas.length}</div><div class="pb"><i style="width:${p}%"></i></div><div class="mu">Decolou ${hmu(e.atd)} GMT-3</div>${ed?`<div class="big" style="font-size:15px">ETA ${dl(ed)} · ${hm(ed)}</div>`:(e.arr?`<div class="mu">Pouso previsto ${hm(e.arr)}</div>`:'')}<div class="crew"><span>Tripulação</span>${esc(v.trip||'—')}</div>${legs(v)}`}
+b=`<div class="big" style="color:var(--blu)">✈ EM VOO ${esc(e.de)} → ${esc(e.para)} ${stt(est(e))}</div><div class="mu">Etapa ${k+1}/${v.etapas.length}</div><div class="pb"><i style="width:${p}%"></i></div><div class="mu">Decolou ${hmu(e.atd)} GMT-3</div>${ed?`<div class="big" style="font-size:15px">ETA ${dl(ed)} · ${hm(ed)}</div>`:(e.arr?`<div class="mu">Pouso previsto ${hm(e.arr)}</div>`:'')}<div class="crew"><span>Tripulação</span>${esc(v.trip||'—')}</div>${legs(v)}${v.obs?obsH(v):''}`}
 else{const loc=ar?ar.para:null;b=`<div class="mu">⚓ No solo · ${esc(loc||a.base)}${ar?' · pousou '+hmu(ar.ata)+' GMT-3':' · base'}</div>`}
 if(nx&&!a.man){const{v,e,k}=nx,vi=S.voos.indexOf(v);
-b+=(em?'<div class="hr"></div>':'')+`<div class="mu" style="margin-top:6px">${em?'ETAPA SEGUINTE':'PRÓXIMA ETAPA'} · ${k+1}/${v.etapas.length}</div><div class="big">${esc(e.de||'—')} → ${esc(e.para||'—')} ${stt(est(e))}</div><div>${e.dep?dl(e.dep)+' · '+hm(e.dep):'—'}${e.arr?' → '+hm(e.arr):''}${dm!=null?` <b style="float:right;color:${c}">${dm<0?'atrasado '+fd(-dm):'em '+fd(dm)}</b>`:''}</div><div class="crew"><span>Tripulação</span>${esc(v.trip||'—')}</div>${legs(v)}${v.obs?`<i class="mu">${esc(v.obs)}</i>`:''}`}
+b+=(em?'<div class="hr"></div>':'')+`<div class="mu" style="margin-top:6px">${em?'ETAPA SEGUINTE':'PRÓXIMA ETAPA'} · ${k+1}/${v.etapas.length}</div><div class="big">${esc(e.de||'—')} → ${esc(e.para||'—')} ${stt(est(e))}</div><div>${e.dep?dl(e.dep)+' · '+hm(e.dep):'—'}${e.arr?' → '+hm(e.arr):''}${dm!=null?` <b style="float:right;color:${c}">${dm<0?'atrasado '+fd(-dm):'em '+fd(dm)}</b>`:''}</div><div class="crew"><span>Tripulação</span>${esc(v.trip||'—')}</div>${legs(v)}${v.obs&&!(em&&em.v===v)?obsH(v):''}`}
 else if(!em&&!a.man)b+='<div class="mu" style="margin-top:8px">Sem voo programado.</div>';
 if(more.length)b+=`<div class='hr'></div><div class='mu'>OUTROS VOOS PROGRAMADOS (${more.length})</div>`+more.map(o=>`<div style='margin-top:6px'><div class='big' style='font-size:14px'>${o.e.dep?dl(o.e.dep)+' · '+hm(o.e.dep):'—'} · ${esc(o.v.trecho||((o.e.de||'—')+' → '+(o.e.para||'—')))} ${stt(est(o.e))}</div>${o.k>0?`<div class='mu'>Etapa ${o.k+1}/${o.v.etapas.length}</div>`:''}<div class='crew'><span>Tripulação</span>${esc(o.v.trip||'—')}</div></div>`).join('');
 cards+=`<div class="ac" style="--c:${c}"><h3>${esc(a.m)}<span class="tag">${tag}</span></h3><div class="mu">${esc(a.tipo)}${a.grp?' · '+esc(a.grp):''}</div><div style="margin-top:8px">${b}</div></div>`});
@@ -378,7 +476,7 @@ const box=(l,t)=>t?`<div class="box"><h2>${l}</h2><div style="white-space:pre-wr
 document.getElementById('v-painel').innerHTML=
 `<div class="stats"><div class="stat"><b>${info.filter(o=>o.em||o.nx).length}</b>Aeronaves</div><div class="stat"><b style="color:var(--blu)">${st.voo}</b>Em voo</div><div class="stat"><b style="color:var(--grn)">${st.solo}</b>No solo</div><div class="stat"><b style="color:var(--red)">${st.h1}</b>Decolam ≤ 1h / atrasadas</div><div class="stat"><b style="color:var(--gry)">${st.man}</b>Indisponíveis</div></div>
 ${bad.map(b=>`<div class="alert"><b>Atenção:</b> ${esc(b)}</div>`).join('')}
-<div class="box"><b>Plantão:</b> ${esc(S.data||'—')} &nbsp; <b>ALFA:</b> ${esc(S.alfa||'—')} &nbsp; <b>BRAVO:</b> ${esc(S.bravo||'—')}</div>
+<div class="box"><span><b>Plantão:</b> ${esc(S.data||'—')} &nbsp; <b>ALFA:</b> ${esc(S.alfa||'—')} &nbsp; <b>BRAVO:</b> ${esc(S.bravo||'—')}</span></div>
 <div class="grid">${cards}</div><div style="height:12px"></div>
 <div class="grid">${box('Avisos',S.avisos)}${box('Alertas',S.alertas)}${box('Planos',S.planos)}${box('Programação de voos',S.progvoos)}</div>`}
 /* ---------- OPERACOES COMPLEXAS ---------- */
