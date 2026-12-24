@@ -156,7 +156,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S)S=demo();fix()
 let DB=null,tmr=null,isOwner=false,pend=false,RO=false,vready=0;const last={},ready={},sent={},vlast={};
 const saveL=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const save=()=>{saveL();sched()};
-const G={head:()=>({data:S.data,alfa:S.alfa,bravo:S.bravo,avisos:S.avisos,alertas:S.alertas,planos:S.planos,progvoos:S.progvoos,copia:S.copia,copiaR:S.copiaR,copia2:S.copia2,copiaR2:S.copiaR2}),tpl:()=>S.templates,troca:()=>S.troca,fic:()=>({fichas:S.fichas,pilotos:S.pilotos,ecs:S.ecs,pax:S.pax,seed2:S.seed2}),aer:()=>S.aeronaves,aerod:()=>S.aerod||[],ops:()=>S.ops};
+const G={head:()=>({data:S.data,alfa:S.alfa,bravo:S.bravo,avisos:S.avisos,alertas:S.alertas,planos:S.planos,progvoos:S.progvoos,mapkey:S.mapkey,copia:S.copia,copiaR:S.copiaR,copia2:S.copia2,copiaR2:S.copiaR2}),tpl:()=>S.templates,troca:()=>S.troca,fic:()=>({fichas:S.fichas,pilotos:S.pilotos,ecs:S.ecs,pax:S.pax,seed2:S.seed2}),aer:()=>S.aeronaves,aerod:()=>S.aerod||[],ops:()=>S.ops};
 const GA={head:o=>Object.assign(S,o),tpl:o=>{S.templates=o},troca:o=>{S.troca=o;fix()},fic:o=>{Object.assign(S,o);const had=S.seed2;fix();if(!had)setTimeout(save,0)},aer:o=>{S.aeronaves=o;S.seed1=1},aerod:o=>{S.aerod=Array.isArray(o)?o:[]},ops:o=>{S.ops=o}};
 function setSt(t,c){const e=document.getElementById('sync');if(e)e.innerHTML=`<span style='color:${c}'>●</span> ${t}`}
 function dbErr(e){console.error(e);setSt(e&&(e.code=='invalid_argument'||e.code=='permission-denied'||e.code=='PERMISSION_DENIED')?'Sem permissão para editar':'Erro de sincronização','var(--org)')}
@@ -215,12 +215,13 @@ S.voos.forEach(v=>{if(!v.etapas){const e={dep:v.dep||'',arr:v.arr||'',atd:v.atd,
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- DADOS: sub-abas ---------- */
-const dopen={aer:false,aero:false};
+const dopen={aer:false,aero:false,mapa:false};
 const dSec=(k,t,c)=>`<details class="box nopr" ${dopen[k]?'open':''} ontoggle="dopen['${k}']=this.open"><summary>${t}</summary><div style="margin-top:10px">${c}</div></details>`;
 const parseCo=t=>{const m=String(t||'').replace(/[;,]/g,' ').trim().match(/^(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/);if(!m)return null;const a=+m[1],o=+m[2];return Math.abs(a)>90||Math.abs(o)>180?null:[a,o]};
 const aeroRows=bl=>bl.map(x=>`<span class="chip">${esc(x[0])} · ${esc(x[1])} <span class="mu">${(+x[2]).toFixed(3)}, ${(+x[3]).toFixed(3)}</span></span>`).join('')||'<span class="mu">Nada encontrado.</span>';
 const aeroMatch=(x,q)=>!q||x[0].includes(q)||String(x[1]).toUpperCase().includes(q);
 function aeroFilter(){const q=(window.aeroQ||'').trim().toUpperCase(),B=(window.APLIST&&window.APLIST())||[];document.getElementById('aeroB').innerHTML=aeroRows(B.filter(x=>aeroMatch(x,q)))}
+function mapaTab(){return `<div class="mu" style="margin-bottom:10px">O mapa do Acompanhamento de voo usa os mapas gratuitos da CARTO, que agora exigem uma chave (API key) gratuita. Sem ela aparece a marca d'água "API KEY REQUIRED".<br><b>Como obter:</b> abra <a href="https://carto.com/basemaps/apikey/" target="_blank" rel="noopener" style="color:var(--blu)">carto.com/basemaps/apikey</a>, informe seu e-mail e a chave chega por e-mail (grátis, sem conta). Cole abaixo. Ela fica salva e sincronizada com os outros computadores da sala. Depois, feche e abra de novo o acompanhamento (ou Ctrl+F5).</div><label class="fl">Chave da CARTO<input data-p="mapkey" value="${esc(S.mapkey||'')}" placeholder="Cole aqui a chave recebida por e-mail" autocomplete="off" spellcheck="false"></label>`}
 function aeroTab(){
  const L=S.aerod||[],B=(window.APLIST&&window.APLIST())||[],q=(window.aeroQ||'').trim().toUpperCase();
  let h=`<div><div class="mu" style="margin-bottom:10px">Cadastre aqui os aeródromos, helipontos ou locais que usa nas etapas. As coordenadas ficam salvas e sincronizadas, e o Acompanhamento de voo usa estes dados para desenhar a rota. Informe latitude e longitude separadas por vírgula (ex.: <b>-25.4051, -49.2320</b>, como o Google Maps mostra). Um código cadastrado aqui vale mais que a lista embutida.</div>`;
@@ -445,7 +446,7 @@ ${copiaForm()}`;
 let ah=`<div>`;const _ac=ah;ah='';
 S.aeronaves.forEach((a,i)=>ah+=`<div class="row" style="margin-bottom:6px">${inp(`aeronaves.${i}.m`,a.m,'Matrícula')}${inp(`aeronaves.${i}.tipo`,a.tipo,'Tipo')}${inp(`aeronaves.${i}.grp`,a.grp||'','Cliente / contrato')}${inp(`aeronaves.${i}.base`,a.base,'Base')}<label style="flex:0 0 auto"><input type="checkbox" data-p="aeronaves.${i}.man" ${a.man?'checked':''}> Manutenção</label><button class="del" style="flex:0" onclick="S.aeronaves.splice(${i},1);save();render()">✕</button></div>`);
 ah+=`<button onclick="S.aeronaves.push({m:'',tipo:'Asa fixa',base:'',man:false,grp:''});save();render()">+ Aeronave</button></div>`;
-ah=_ac+ah;ah=dSec('aer','Aeronaves ('+S.aeronaves.length+')',ah)+dSec('aero','Aeródromos e locais ('+(S.aerod||[]).length+')',aeroTab());
+ah=_ac+ah;ah=dSec('aer','Aeronaves ('+S.aeronaves.length+')',ah)+dSec('aero','Aeródromos e locais ('+(S.aerod||[]).length+')',aeroTab())+dSec('mapa','Mapa do acompanhamento (chave CARTO)'+(S.mapkey?' · configurada':''),mapaTab());
 h+=`
 <div class="box"><datalist id="aerl">${S.aeronaves.map(a=>`<option value="${esc(a.m)}">${esc(a.grp||'')}</option>`).join('')}</datalist><h2>Programação de voos</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))">`;
 S.voos.forEach((v,i)=>{h+=`<div class="box vc" style="margin:0"><div class="row" style="margin-bottom:6px"><input list="aerl" data-p="voos.${i}.aer" data-r=1 value="${esc(v.aer)}" placeholder="Matrícula (digite ou escolha)" oninput="this.value=this.value.toUpperCase()"></div>${v.aer&&!S.aeronaves.some(a=>a.m==v.aer)?`<div class="mu" style="color:var(--org);margin-bottom:6px">Matrícula não cadastrada: cadastre na aba Dados (Aeronaves) para aparecer no Painel.</div>`:''}
@@ -699,6 +700,7 @@ function layout(){
  tilt.className='tilt'+(dark?' dk':'');
  tilt.style.cssText=`width:${TW}px;height:${TH}px;left:${TL}px;top:${TT}px;transform:${viewA?`perspective(${PERSP}px) rotateX(${viewA}deg)`:'none'}`;
  M=new DOMMatrix(`translate(${TW/2}px,${TH/2}px) ${viewA?`perspective(${PERSP}px) rotateX(${viewA}deg)`:''} translate(${-TW/2}px,${-TH/2}px)`);fitMap();lkey=W+'x'+H+viewA+rKey+dark}
+const tileUrl=(st,z,x,y,sub)=>{const k=(S.mapkey||'').trim();return k?`https://basemaps.cartocdn.com/rastertiles/${st}/${z}/${x}/${y}.png?key=${encodeURIComponent(k)}`:`https://${sub[(x+y)%4]}.basemaps.cartocdn.com/${st}/${z}/${x}/${y}.png`};
 function fitMap(){
  if(!R){tilt.innerHTML='';return}
  const xs=R.pts.map(p=>wx(p.lon)),ys=R.pts.map(p=>wy(p.lat)),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -706,7 +708,7 @@ function fitMap(){
  ZF=Math.max(2.5,Math.min(11.5,Math.log2(Math.min(aw/dx,ah/dy))));
  const zt=Math.max(2,Math.min(12,Math.round(ZF+.35))),sz=256*Math.pow(2,ZF-zt),n=Math.pow(2,zt),k=Math.pow(2,ZF),cx=CWX*k,cy=CWY*k,left=cx-TW/2,top=cy-TH/2,i0=Math.floor(left/sz),i1=Math.floor((left+TW)/sz),j0=Math.floor(top/sz),j1=Math.floor((top+TH)/sz),sub=['a','b','c','d'],st=dark?'dark_nolabels':'light_nolabels';
  let h='';for(let j=Math.max(0,j0);j<=Math.min(n-1,j1);j++)for(let i=i0;i<=i1;i++){const ii=((i%n)+n)%n;
-  h+=`<img alt="" decoding="async" style="left:${(i*sz-left).toFixed(2)}px;top:${(j*sz-top).toFixed(2)}px;width:${sz.toFixed(2)}px;height:${sz.toFixed(2)}px" src="https://${sub[(ii+j)%4]}.basemaps.cartocdn.com/${st}/${zt}/${ii}/${j}.png" onerror="this.style.display='none'">`}
+  h+=`<img alt="" decoding="async" style="left:${(i*sz-left).toFixed(2)}px;top:${(j*sz-top).toFixed(2)}px;width:${sz.toFixed(2)}px;height:${sz.toFixed(2)}px" src="${tileUrl(st,zt,ii,j,sub)}" onerror="this.style.display='none'">`}
  tilt.innerHTML=h}
 function proj(lat,lon,el){const k=Math.pow(2,ZF),gx=(wx(lon)-CWX)*k+TW/2,gy=(wy(lat)-CWY)*k+TH/2,p=M.transformPoint(new DOMPoint(gx,gy,0,1)),w=p.w||1,s=1/w;return{x:p.x/w+TL,y:p.y/w+TT-(el||0)*s,s}}
 function buildRoute(f){R=null;if(!f||f.none||(f.miss&&f.miss.length))return;const pts=[];for(let i=0;i<=240;i++)pts.push(gcp(f.o,f.d,i/240));R={o:f.o,d:f.d,nm:f.nm,km:f.nm*1.852,pts}}
