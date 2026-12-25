@@ -23,6 +23,9 @@ button{cursor:pointer}button.on,button.pri{background:var(--ac);color:#fff;borde
 .ac{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-left:5px solid var(--c);border-radius:12px;padding:12px}
 .ac{position:relative;user-select:none;-webkit-user-select:none;cursor:default}.ac.drag{z-index:60;cursor:grabbing;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:none;transform-origin:0 0;opacity:.97}
 .dsub{display:flex;gap:6px;margin:0 0 12px}.dsub button{flex:0 0 auto;max-width:none;border-radius:99px;padding:7px 18px;font-weight:600}.dsub button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.aeroB{display:flex;flex-wrap:wrap;gap:6px;max-height:340px;overflow:auto}
+#pvlb{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(3,6,18,.92);cursor:zoom-out}#pvlb.on{display:flex}#pvlb img{max-width:96vw;max-height:86vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#pvlb .pvn{color:#e8ecf8;font:14px system-ui}#pvlb .pvn button{background:#3b6cf0;color:#fff;border:0;border-radius:99px;padding:5px 14px;cursor:pointer}#pvlb .pvx{position:absolute;top:14px;right:18px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer}
+.pvg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pvs{display:flex;flex-direction:column;gap:6px;min-width:0}.pvth{width:100%;max-height:240px;object-fit:contain;background:#000;border:1px solid var(--bd);border-radius:8px;cursor:zoom-in}.pvdz{min-height:150px;border:2px dashed var(--bd);border-radius:10px;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--mu);gap:4px}.pvdz span{font-weight:700;color:var(--tx);font-size:1.1em}.pvdz.ov,.pvdz:hover{border-color:var(--ac);background:rgba(59,108,240,.08)}@media(max-width:700px){.pvg{grid-template-columns:1fr}}
+#pvwin{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;background:rgba(3,6,18,.55)}#pvwin.on{display:flex}.pvwb{width:min(760px,92vw);max-height:84vh;overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;box-shadow:0 20px 60px rgba(0,0,0,.55)}.pvwh{display:flex;align-items:center;gap:10px;margin-bottom:4px}.pvwh b{font-size:1.15em}.pvwh .mu{flex:1}.pvwx{flex:0 0 auto;max-width:none;border-radius:99px;width:34px;height:34px;padding:0}
 .rstp{background:transparent;color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:600;width:auto;flex:none;cursor:pointer}.rstp:hover{color:var(--tx);border-color:var(--mu)}
 .ac h3{margin:0;font:700 22px ui-monospace,Menlo,monospace;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
 .tag{font:700 11px system-ui;background:var(--c);color:var(--tt,#0b1020);padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
@@ -156,8 +159,8 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S)S=demo();fix()
 let DB=null,tmr=null,isOwner=false,pend=false,RO=false,vready=0;const last={},ready={},sent={},vlast={};
 const saveL=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const save=()=>{saveL();sched()};
-const G={head:()=>({data:S.data,alfa:S.alfa,bravo:S.bravo,avisos:S.avisos,alertas:S.alertas,planos:S.planos,progvoos:S.progvoos,mapkey:S.mapkey,copia:S.copia,copiaR:S.copiaR,copia2:S.copia2,copiaR2:S.copiaR2}),tpl:()=>S.templates,troca:()=>S.troca,fic:()=>({fichas:S.fichas,pilotos:S.pilotos,ecs:S.ecs,pax:S.pax,seed2:S.seed2}),aer:()=>S.aeronaves,aerod:()=>S.aerod||[],ops:()=>S.ops};
-const GA={head:o=>Object.assign(S,o),tpl:o=>{S.templates=o},troca:o=>{S.troca=o;fix()},fic:o=>{Object.assign(S,o);const had=S.seed2;fix();if(!had)setTimeout(save,0)},aer:o=>{S.aeronaves=o;S.seed1=1},aerod:o=>{S.aerod=Array.isArray(o)?o:[]},ops:o=>{S.ops=o}};
+const G={head:()=>({data:S.data,alfa:S.alfa,bravo:S.bravo,avisos:S.avisos,alertas:S.alertas,planos:S.planos,progvoos:S.progvoos,mapkey:S.mapkey,copia:S.copia,copiaR:S.copiaR,copia2:S.copia2,copiaR2:S.copiaR2}),tpl:()=>S.templates,troca:()=>S.troca,fic:()=>({fichas:S.fichas,pilotos:S.pilotos,ecs:S.ecs,pax:S.pax,seed2:S.seed2}),aer:()=>S.aeronaves,aerod:()=>S.aerod||[],pvimg:()=>S.pvimg||[null,null],ops:()=>S.ops};
+const GA={head:o=>Object.assign(S,o),tpl:o=>{S.templates=o},troca:o=>{S.troca=o;fix()},fic:o=>{Object.assign(S,o);const had=S.seed2;fix();if(!had)setTimeout(save,0)},aer:o=>{S.aeronaves=o;S.seed1=1},aerod:o=>{S.aerod=Array.isArray(o)?o:[]},pvimg:o=>{S.pvimg=Array.isArray(o)?o:[null,null]},ops:o=>{S.ops=o}};
 function setSt(t,c){const e=document.getElementById('sync');if(e)e.innerHTML=`<span style='color:${c}'>●</span> ${t}`}
 function dbErr(e){console.error(e);setSt(e&&(e.code=='invalid_argument'||e.code=='permission-denied'||e.code=='PERMISSION_DENIED')?'Sem permissão para editar':'Erro de sincronização','var(--org)')}
 function sched(){if(!DB||RO)return;clearTimeout(tmr);tmr=setTimeout(()=>{tmr=null;Object.keys(G).forEach(push);pushV()},500)}
@@ -210,11 +213,41 @@ Object.keys(G).forEach(g=>DB.doc('cco/'+g).onSnapshot(s=>onG(g,s),dbErr));DB.col
 setSt(RO?'Somente leitura':'Sincronizado','var(--grn)')}catch(e){dbErr(e)}}
 function syncEt(v){const t=(v.trecho||'').toUpperCase().match(/[A-Z]{4}/g)||[];const n=Math.max(t.length-1,1);v.etapas=v.etapas||[];while(v.etapas.length<n)v.etapas.push(newE());v.etapas.length=n;v.etapas.forEach((e,k)=>{e.de=t[k]||'';e.para=t[k+1]||'';e.checks=e.checks||{}})}
 function newFic(){return{data:'',aer:'',orig:'',io:'',dest:'',id:'',dep:'',arr:'',c1:'',c2:'',pax:Array.from({length:7},()=>({n:'',cpf:'',ec:''}))}}
-function fix(){if(!S.ops)S.ops={};if(!Array.isArray(S.aerod))S.aerod=[];if(!S.troca||typeof S.troca!='object')S.troca={turno:'',de:'',para:'',itens:[],obs:''};if(!Array.isArray(S.troca.itens))S.troca.itens=[];if(!Array.isArray(S.pilotos))S.pilotos=[];if(!Array.isArray(S.ecs))S.ecs=['CCO 41 9888-0304','SESA 41 3213-2400'];if(!Array.isArray(S.pax))S.pax=[];if(!Array.isArray(S.fichas)){S.fichas=[];[S.fic,S.fic2].forEach(F=>{if(F&&Array.isArray(F.pax))S.fichas.push(F)});delete S.fic;delete S.fic2}if(!S.fichas.length)S.fichas.push(newFic());S.fichas.forEach(F=>{if(!Array.isArray(F.pax))F.pax=[];while(F.pax.length<7)F.pax.push({n:'',cpf:'',ec:''})});if(!S.seed2){S.seed2=1;SEED2P.forEach(p=>{if(!S.pilotos.some(x=>x.trim().toUpperCase()==p))S.pilotos.push(p)});SEED2X.forEach(([g,n,c])=>{if(!S.pax.some(x=>x.n.trim().toUpperCase()==n))S.pax.push({n,cpf:'CPF: '+c,ec:'',g})})}if(!S.seed1){S.seed1=1;SEED.forEach(a=>{const e=S.aeronaves.find(x=>x.m==a.m);if(e){if(!e.grp)e.grp=a.grp}else S.aeronaves.push({...a})})}if(!S.copia||typeof S.copia!='object')S.copia={};if(!S.copiaR||typeof S.copiaR!='object')S.copiaR={};if(!S.copia2||typeof S.copia2!='object')S.copia2={};if(!S.copiaR2||typeof S.copiaR2!='object')S.copiaR2={};
+function fix(){if(!S.ops)S.ops={};if(!Array.isArray(S.aerod))S.aerod=[];if(!Array.isArray(S.pvimg))S.pvimg=[null,null];if(!S.troca||typeof S.troca!='object')S.troca={turno:'',de:'',para:'',itens:[],obs:''};if(!Array.isArray(S.troca.itens))S.troca.itens=[];if(!Array.isArray(S.pilotos))S.pilotos=[];if(!Array.isArray(S.ecs))S.ecs=['CCO 41 9888-0304','SESA 41 3213-2400'];if(!Array.isArray(S.pax))S.pax=[];if(!Array.isArray(S.fichas)){S.fichas=[];[S.fic,S.fic2].forEach(F=>{if(F&&Array.isArray(F.pax))S.fichas.push(F)});delete S.fic;delete S.fic2}if(!S.fichas.length)S.fichas.push(newFic());S.fichas.forEach(F=>{if(!Array.isArray(F.pax))F.pax=[];while(F.pax.length<7)F.pax.push({n:'',cpf:'',ec:''})});if(!S.seed2){S.seed2=1;SEED2P.forEach(p=>{if(!S.pilotos.some(x=>x.trim().toUpperCase()==p))S.pilotos.push(p)});SEED2X.forEach(([g,n,c])=>{if(!S.pax.some(x=>x.n.trim().toUpperCase()==n))S.pax.push({n,cpf:'CPF: '+c,ec:'',g})})}if(!S.seed1){S.seed1=1;SEED.forEach(a=>{const e=S.aeronaves.find(x=>x.m==a.m);if(e){if(!e.grp)e.grp=a.grp}else S.aeronaves.push({...a})})}if(!S.copia||typeof S.copia!='object')S.copia={};if(!S.copiaR||typeof S.copiaR!='object')S.copiaR={};if(!S.copia2||typeof S.copia2!='object')S.copia2={};if(!S.copiaR2||typeof S.copiaR2!='object')S.copiaR2={};
 S.voos.forEach(v=>{if(!v.etapas){const e={dep:v.dep||'',arr:v.arr||'',atd:v.atd,ata:v.ata,tpl:v.tpl||'',checks:v.checks||{}};if(v.done&&!e.ata){e.ata=e.atd||new Date().toISOString();e.atd=e.atd||e.ata}v.etapas=[e]}syncEt(v)})}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- DADOS: sub-abas ---------- */
+
+/* ---------- PROGRAMAÇÃO DE VOOS: prints ---------- */
+let pvW=0;
+const pvN=()=>(S.pvimg||[]).filter(Boolean).length;
+const pvTitle=(n)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.5em"><h2 style="margin:0">Programação de voos</h2><button style="flex:0 0 auto;max-width:none;padding:5px 14px" onclick="pvWin('${n}')">🖼 Escala${pvN()?' ('+pvN()+')':''}</button></div>`;
+const pvThumb=i=>`<img class="pvth" src="${S.pvimg[i]}" alt="Escala ${i+1}" onclick="pvView(${i})" title="Clique para ampliar">`;
+function pvCtl(){return `<div class="box">${pvTitle('edit')}<textarea data-p="progvoos">${esc(S.progvoos)}</textarea></div>`}
+function pvBox(){const t=(S.progvoos||'').trim();if(!t&&!pvN())return'';return `<div class="box">${pvTitle('view')}${t?`<div style="white-space:pre-wrap">${esc(S.progvoos)}</div>`:'<div class="mu">Sem texto. Veja a escala no botão ao lado.</div>'}</div>`}
+let pvWe=null;
+function pvWin(m){pvW=m;if(!pvWe){pvWe=document.createElement('div');pvWe.id='pvwin';pvWe.style.fontFamily=getComputedStyle(document.body).fontFamily;pvWe.style.fontSize='14px';document.documentElement.appendChild(pvWe);pvWe.onclick=e=>{if(e.target===pvWe)pvWin(0)}}pvWinR()}
+function pvWinR(){if(!pvWe)return;if(!pvW){pvWe.classList.remove('on');return}
+ let h=`<div class="pvwb"><div class="pvwh"><b>Escala</b><span class="mu">${pvW=='edit'?'Adicione ou apague até 2 prints':'Clique no print para ampliar'}</span><button class="pvwx" onclick="pvWin(0)">✕</button></div><div class="pvg">`;
+ for(let i=0;i<2;i++){if(S.pvimg[i])h+=`<div class="pvs">${pvThumb(i)}${pvW=='edit'?`<button class="del" onclick="pvDel(${i})">Apagar print ${i+1}</button>`:''}</div>`;
+  else if(pvW=='edit')h+=`<label class="pvs pvdz" ondragover="event.preventDefault();this.classList.add('ov')" ondragleave="this.classList.remove('ov')" ondrop="event.preventDefault();pvAdd(event.dataTransfer.files[0],${i})"><span>＋ Print ${i+1}</span><small>Clique para escolher, arraste a imagem aqui<br>ou cole com Ctrl+V</small><input type="file" accept="image/*" class="hide" onchange="pvAdd(this.files[0],${i})"></label>`;
+  else h+=`<div class="pvs pvdz" style="cursor:default"><span>Sem print</span></div>`}
+ pvWe.innerHTML=h+`</div></div>`;pvWe.classList.add('on')}
+function pvDel(i){S.pvimg[i]=null;save();render();pvWinR()}
+function pvAdd(file,i){
+ if(!file||!/^image\//.test(file.type))return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  let sc=Math.min(1,1600/Math.max(im.width,im.height)),q=.85,u='';
+  for(let k=0;k<12;k++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',q);if(u.length<380000)break;if(q>.55)q-=.1;else sc*=.8}
+  S.pvimg[i]=u;save();render();pvWinR()};im.src=r.result};r.readAsDataURL(file)}
+document.addEventListener('paste',e=>{if(pvW!='edit')return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type&&x.type.startsWith('image/'));if(!it)return;const i=S.pvimg[0]?(S.pvimg[1]?-1:1):0;if(i<0)return;e.preventDefault();pvAdd(it.getAsFile(),i)});
+let pvLb=null;
+function pvView(i){
+ if(!pvLb){pvLb=document.createElement('div');pvLb.id='pvlb';document.documentElement.appendChild(pvLb);pvLb.onclick=e=>{if(e.target.dataset.nav){pvView(+e.target.dataset.nav);return}pvLb.classList.remove('on')}}
+ const o=[0,1].filter(k=>S.pvimg[k]),j=o.indexOf(i);if(j<0)return;
+ pvLb.innerHTML=`<img src="${S.pvimg[i]}" alt="Print ${i+1}">${o.length>1?`<div class="pvn">Escala ${j+1} de ${o.length} · <button data-nav="${o[(j+1)%o.length]}">${o.length>1?'Ver o outro':''}</button></div>`:''}<button class="pvx">✕</button>`;pvLb.classList.add('on')}
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(pvLb&&pvLb.classList.contains('on'))pvLb.classList.remove('on');else if(pvW)pvWin(0)}});
 const dopen={aer:false,aero:false,mapa:false};
 const dSec=(k,t,c)=>`<details class="box nopr" ${dopen[k]?'open':''} ontoggle="dopen['${k}']=this.open"><summary>${t}</summary><div style="margin-top:10px">${c}</div></details>`;
 const parseCo=t=>{const m=String(t||'').replace(/[;,]/g,' ').trim().match(/^(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/);if(!m)return null;const a=+m[1],o=+m[2];return Math.abs(a)>90||Math.abs(o)>180?null:[a,o]};
@@ -441,7 +474,7 @@ const xr=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+off.sli
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(out,c=>c.charCodeAt(0))],{type:'application/pdf'}));a.download='ficha-embarque-'+(list[0].data||dkey(new Date()))+(list[0].aer?'-'+list[0].aer:'')+(np>1||list.length>1?'-'+list.length+'-etapas':'')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}
 function controle(){
 let h=`<div class="box"><h2>Cabeçalho do plantão</h2><div class="row">${inp('data',S.data,'DATA')}${inp('alfa',S.alfa,'ALFA')}${inp('bravo',S.bravo,'BRAVO')}</div></div>
-<div class="grid">${ta('avisos',S.avisos,'Avisos')}${ta('alertas',S.alertas,'Alertas')}${ta('planos',S.planos,'Planos')}${ta('progvoos',S.progvoos,'Programação de voos')}</div>
+<div class="grid">${ta('avisos',S.avisos,'Avisos')}${ta('alertas',S.alertas,'Alertas')}${ta('planos',S.planos,'Planos')}${pvCtl()}</div>
 ${copiaForm()}`;
 let ah=`<div>`;const _ac=ah;ah='';
 S.aeronaves.forEach((a,i)=>ah+=`<div class="row" style="margin-bottom:6px">${inp(`aeronaves.${i}.m`,a.m,'Matrícula')}${inp(`aeronaves.${i}.tipo`,a.tipo,'Tipo')}${inp(`aeronaves.${i}.grp`,a.grp||'','Cliente / contrato')}${inp(`aeronaves.${i}.base`,a.base,'Base')}<label style="flex:0 0 auto"><input type="checkbox" data-p="aeronaves.${i}.man" ${a.man?'checked':''}> Manutenção</label><button class="del" style="flex:0" onclick="S.aeronaves.splice(${i},1);save();render()">✕</button></div>`);
@@ -514,7 +547,7 @@ document.getElementById('v-painel').innerHTML=
 `${bad.map(b=>`<div class="alert"><b>Atenção:</b> ${esc(b)}</div>`).join('')}
 <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>Plantão:</b> ${esc(S.data||'—')} &nbsp; <b>ALFA:</b> ${esc(S.alfa||'—')} &nbsp; <b>BRAVO:</b> ${esc(S.bravo||'—')}</span>${ORD.length?'<button class="rstp" onclick="resetPos()" title="Voltar os cards às posições originais">↺ Ordem padrão</button>':''}</div>
 <div class="grid">${cards}</div><div style="height:12px"></div>
-<div class="grid">${box('Avisos',S.avisos)}${box('Alertas',S.alertas)}${box('Planos',S.planos)}${box('Programação de voos',S.progvoos)}</div>`}
+<div class="grid">${box('Avisos',S.avisos)}${box('Alertas',S.alertas)}${box('Planos',S.planos)}${pvBox()}</div>`}
 /* ---------- OPERACOES COMPLEXAS ---------- */
 const OF={
 politico:{n:'Voo político',tag:'Asa fixa e rotativa',s:[
